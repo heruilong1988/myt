@@ -1,0 +1,61 @@
+# 搬砖套利配置文件
+
+# 代理配置
+proxy:
+  enabled: true                         # 是否启用代理
+  http_proxy: "http://127.0.0.1:7890"   # HTTP代理地址 (用于REST请求)
+  ws_proxy: "http://127.0.0.1:7890"     # WebSocket代理地址
+
+# 交易所配置
+# api_file 为 properties 文件路径，文件内定义 api_key, secret_key, password
+exchanges:
+  binance:
+    api_file: "secrets/binance_api.properties"
+    # sandbox: true  # 测试模式
+
+  okx:
+    api_file: "secrets/okx_api.properties"
+    # sandbox: true
+
+  # 可以添加更多交易所
+  # bybit:
+  #   api_file: "secrets/bybit_api.properties"
+
+# 交易对列表
+symbols:
+  #- BTC/USDT
+  - ETH/USDT
+  # - SOL/USDT
+  # - DOGE/USDT
+
+# 套利参数
+arbitrage:
+  min_profit_rate: 0.003   # 最小收益率阈值 (0.3%)，净利润/买入成本
+  trade_amount: 100        # 每次交易金额上限 (USDT)
+  check_interval: 1        # 检查间隔(秒)
+  fee_rate: 0.002          # 手续费率 (0.2%)
+  slippage: 0.0005         # 预估滑点 (0.05%)
+  stop_loss_percent: 0.005 # 止损百分比 (0.5%)
+  take_profit_percent: 0.01  # 止盈百分比 (1%)，相对买入价
+  enable_take_profit: true   # 是否启用止盈止损
+
+# 风控参数
+risk:
+  max_daily_loss: 100      # 日最大亏损 (USDT)
+  max_trades_per_day: 50   # 日最大交易次数
+  min_balance: 100         # 最小保留余额 (USDT)
+  emergency_stop: true     # 紧急停止开关
+
+# 数据库配置
+database:
+  host: "localhost"
+  port: 3306
+  user: "root"
+  config_file: "secrets/database.properties"  # 数据库配置文件
+  database: "claude_arbitrage"
+
+# 通知配置
+notify:
+  enable_log: true         # 启用日志文件
+  log_level: DEBUG          # 日志级别: DEBUG, INFO, WARNING, ERROR
+  # 可扩展: 钉钉、Telegram、邮件等
